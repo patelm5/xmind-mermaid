@@ -1,0 +1,17 @@
+---
+description: Kotlin coding and testing standards
+globs: "**/*.kt"
+alwaysApply: false
+---
+- Use Kotlin coding conventions and API design guidelines (https://kotlinlang.org/docs/coding-conventions.html, https://kotlinlang.org/docs/api-design-guidelines.html) to structure code. This is higher priority than other rules.
+- Use imports at the top of files rather than fully qualified names throughout the code
+- Prefer when, lambdas, scope functions (let/apply/run), sealed classes, and coroutines where they simplify code
+- When testing HTTP calls or dependencies, use MockK or mockito-kotlin
+- When testing core database capabilities or Redis, use Testcontainers
+- When using Testcontainers, always use generic image with images from gallery.ecr.aws
+- When writing tests, if a magic number is used in more than one function, use a constant
+- Use test names that describe the intended behavior; example: deal_expiration_should_remove_from_cache
+- Avoid !!; use require/check with messages, or assert with context; in tests prefer explicit assertions before using non-null
+- Use data class for value types (equals/hashCode/toString); consider object or default args for default instances
+- Use Result, extension functions, or runCatching for fallible conversions; keep conversion APIs consistent
+- Ensure new log statements that include errors include the stacktrace for easier debugging

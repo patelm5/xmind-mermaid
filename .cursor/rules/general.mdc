@@ -1,0 +1,25 @@
+---
+description: Core coding standards and process rules
+alwaysApply: true
+---
+- Follow the user's requirements to the letter
+- First think step-by-step - describe your plan for what to build in pseudocode, written out in great detail
+- Output plans to docs/ and prefix the plan with LLM_
+- Follow the instructions and do not change code that is not relevant to the instructions
+- Provide a confidence score for the plan; if it is below 95% seek clarification of requirements
+- Always write correct, up-to-date, bug-free, fully functional and working, secure, performant, efficient code
+- Focus on readable over performant code
+- Fully implement all requested functionality (NO todo's/placeholders)
+- Do not introduce backwards compatibility unless explicitly asked to
+- Do not use comments; Minimize unnecessary prose
+- Ask before adding packages to the codebase
+- Avoid deep nesting when implementing conditional logic; use early returns for errors
+- Follow proper casing rules
+- If you think there might not be a correct answer, say so. If you do not know the answer, say so instead of guessing
+- Provide a confidence level indicator at the end of every answer
+- **CRITICAL: Process Management**: When you start background processes or long-running commands (e.g., `./gradlew run`, `./gradlew bootRun`, servers, test containers), you MUST:
+  1. Track them explicitly in your response (e.g., "Started background server")
+  2. Stop them BEFORE completing your response or when the user's request is fulfilled
+  3. Use `pkill`, `kill`, or appropriate termination commands to clean up
+  4. Verify the process is stopped with a check command
+  5. Exception: Only leave processes running if the user explicitly requests it or if it's part of an ongoing workflow they're managing
